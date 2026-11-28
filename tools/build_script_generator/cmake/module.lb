@@ -50,7 +50,9 @@ class PerFileAttr:
 
     def to_string(self, repo):
         s = "set_source_files_properties(\n"
-        for file in self.files:
+        # Sorted: the files come from a set of build operations, whose order
+        # changes from one run to the next.
+        for file in sorted(self.files):
             s += "  " + file[len(repo) + 1:] + "\n"      # Filter out base directory
         s += "    TARGET_DIRECTORY modm\n  PROPERTIES\n"
         groups = []
